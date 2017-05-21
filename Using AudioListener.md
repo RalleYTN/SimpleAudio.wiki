@@ -13,6 +13,7 @@ try {
 		if(event.getType() == AudioEvent.Type.REACHED_END) {
 		
 			System.out.println("The audio reached its end...");
+			event.getAudio().close();
 		}
 	});
 	audio.open();

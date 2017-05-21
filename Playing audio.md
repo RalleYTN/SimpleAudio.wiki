@@ -24,12 +24,15 @@ Example:
 try {
 	
 	Audio audio = new StreamedAudio("music.mp3");
+	audio.addAudioListener(event -> {
+	
+		if(event.getType() == AudioEvent.Type.REACHED_END) {
+		
+			event.getAudio().close();
+		}
+	});
 	audio.open();
 	audio.play();
-	
-	while(audio.isPlaying()) {}
-	
-	audio.close();
 
 } catch(AudioException exception) {
 
